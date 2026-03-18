@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ficha de Estudo – Ossos do Corpo Humano</title>
+  <style>
+    :root{
+      --azul:#1f4e79;
+      --azul-claro:#eef6ff;
+      --azul-muito-claro:#f8fbff;
+      --texto:#1f2937;
+      --muted:#6b7280;
+      --borda:#cfd8e3;
+      --fundo:#f4f8fc;
+      --branco:#ffffff;
+    }
+
+    *{
+      box-sizing:border-box;
+    }
+
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:var(--fundo);
+      color:var(--texto);
+      line-height:1.5;
+      padding:24px;
+    }
+
+    .toolbar{
+      max-width:1000px;
+      margin:0 auto 18px auto;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      background:var(--branco);
+      border:1px solid var(--borda);
+      border-radius:14px;
+      padding:14px 16px;
+      box-shadow:0 8px 24px rgba(0,0,0,0.06);
+    }
+
+    .toolbar-left,
+    .toolbar-right{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+    }
+
+    .btn{
+      border:none;
+      border-radius:10px;
+      padding:10px 14px;
+      cursor:pointer;
+      font-size:0.95rem;
+      font-weight:700;
+      transition:0.2s ease;
+    }
+
+    .btn-primary{
+      background:var(--azul);
+      color:white;
+    }
+
+    .btn-primary:hover{
+      filter:brightness(1.05);
+    }
+
+    .btn-secondary{
+      background:#e5edf7;
+      color:var(--azul);
+    }
+
+    .btn-secondary:hover{
+      background:#dbe7f5;
+    }
+
+    .hint{
+      font-size:0.92rem;
+      color:var(--muted);
+    }
+
+    .pagina{
+      max-width:1000px;
+      margin:0 auto;
+      background:var(--branco);
+      border-radius:18px;
+      padding:34px;
+      box-shadow:0 12px 30px rgba(0,0,0,0.08);
+      border:1px solid #e6edf5;
+    }
+
+    h1{
+      margin:0 0 8px 0;
+      text-align:center;
+      color:var(--azul);
+      font-size:2rem;
+    }
+
+    .subtitulo{
+      text-align:center;
+      color:var(--muted);
+      margin-bottom:24px;
+    }
+
+    .linha-info{
+      display:grid;
+      grid-template-columns:1fr 220px;
+      gap:12px;
+      margin-bottom:22px;
+    }
+
+    .campo-topo{
+      background:var(--azul-claro);
+      border:1px solid #dbe8f6;
+      border-radius:12px;
+      padding:12px 14px;
+    }
+
+    .campo-topo strong{
+      color:var(--azul);
+    }
+
+    .editable-inline{
+      display:inline-block;
+      min-width:160px;
+      padding:2px 4px;
+      border-bottom:1px dashed #7c8ca0;
+      outline:none;
+    }
+
+    .objetivo{
+      background:var(--azul-claro);
+      border-left:5px solid var(--azul);
+      border-radius:12px;
+      padding:14px 16px;
+      margin-bottom:22px;
+    }
+
+    section{
+      background:var(--azul-muito-claro);
+      border:1px solid var(--borda);
+      border-radius:16px;
+      padding:20px;
+      margin-bottom:20px;
+    }
+
+    h2{
+      margin-top:0;
+      color:var(--azul);
+      font-size:1.3rem;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:12px;
+      margin-bottom:16px;
+      background:white;
+      border-radius:12px;
+      overflow:hidden;
+    }
+
+    th, td{
+      border:1px solid var(--borda);
+      padding:10px 12px;
+      text-align:left;
+      vertical-align:top;
+    }
+
+    th{
+      background:#e8f1fb;
+      color:var(--azul);
+    }
+
+    .atividade{
+      background:white;
+      border:1px dashed #b9c8da;
+      border-radius:12px;
+      padding:14px;
+    }
+
+    .atividade h3{
+      margin-top:0;
+      color:var(--azul);
+      font-size:1rem;
+    }
+
+    .pergunta{
+      margin:10px 0;
+    }
+
+    .campo-resposta{
+      width:100%;
+      min-height:42px;
+      border:1px solid #cfd8e3;
+      border-radius:10px;
+      padding:10px 12px;
+      font-size:0.98rem;
+      resize:vertical;
+      background:#fcfeff;
+    }
+
+    .campo-resposta.curto{
+      min-height:40px;
+    }
+
+    .anotacoes-gerais{
+      margin-top:10px;
+    }
+
+    .grande{
+      min-height:110px;
+    }
+
+    .conclusao{
+      background:#f7fbff;
+      border:1px solid var(--borda);
+      border-radius:16px;
+      padding:18px;
+    }
+
+    ul{
+      margin:8px 0 0 20px;
+    }
+
+    .print-only{
+      display:none;
+    }
+
+    @media (max-width: 760px){
+      body{
+        padding:14px;
+      }
+
+      .pagina{
+        padding:18px;
+      }
+
+      .linha-info{
+        grid-template-columns:1fr;
+      }
+
+      h1{
+        font-size:1.55rem;
+      }
+
+      .toolbar{
+        padding:12px;
+      }
+    }
+
+    @media print{
+      body{
+        background:white;
+        padding:0;
+      }
+
+      .toolbar{
+        display:none !important;
+      }
+
+      .pagina{
+        box-shadow:none;
+        border:none;
+        border-radius:0;
+        margin:0;
+        max-width:100%;
+        padding:14mm 12mm;
+      }
+
+      section, .conclusao, .objetivo, .campo-topo{
+        break-inside:avoid;
+        page-break-inside:avoid;
+      }
+
+      .campo-resposta{
+        border:1px solid #bfc8d2;
+        background:white;
+      }
+
+      .print-only{
+        display:block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <button class="btn btn-primary" onclick="salvarPDF()">Salvar em PDF</button>
+      <button class="btn btn-secondary" onclick="salvarAnotacoes()">Salvar anotações no navegador</button>
+      <button class="btn btn-secondary" onclick="carregarAnotacoes()">Recuperar anotações</button>
+      <button class="btn btn-secondary" onclick="limparTudo()">Limpar campos</button>
+    </div>
+    <div class="toolbar-right">
+      <span class="hint">Preencha, clique em “Salvar em PDF” e escolha “Salvar como PDF”.</span>
+    </div>
+  </div>
+
+  <div class="pagina">
+    <h1>🦴 Ficha de Estudo – Ossos do Corpo Humano</h1>
+    <p class="subtitulo">Disciplina: Anatomia Humana | Curso: Graduação em Educação Física – UEM</p>
+
+    <div class="linha-info">
+      <div class="campo-topo">
+        <strong>Aluno(a):</strong>
+        <span class="editable-inline" contenteditable="true" data-save="aluno"></span>
+      </div>
+      <div class="campo-topo">
+        <strong>Data:</strong>
+        <span class="editable-inline" contenteditable="true" data-save="data"></span>
+      </div>
+    </div>
+
+    <div class="objetivo">
+      <strong>Objetivo:</strong> Reconhecer, localizar e associar os principais ossos do corpo humano às suas funções básicas.
+    </div>
+
+    <section>
+      <h2>🧠 Cabeça</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Osso</th>
+            <th>Função principal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Crânio</td>
+            <td>Protege o cérebro.</td>
+          </tr>
+          <tr>
+            <td>Mandíbula</td>
+            <td>Permite a mastigação e é o principal osso móvel da cabeça.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="atividade">
+        <h3>Atividade</h3>
+        <div class="pergunta">
+          1. Aponte no seu corpo onde está a mandíbula.
+        </div>
+        <div class="pergunta">
+          2. Qual osso protege o cérebro?
+          <textarea class="campo-resposta curto" data-save="cabeca1"></textarea>
+        </div>
+        <div class="pergunta">
+          3. Anotações rápidas:
+          <textarea class="campo-resposta" data-save="cabeca2"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>🧍 Tronco</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Osso</th>
+            <th>Função principal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Coluna vertebral</td>
+            <td>Sustenta o corpo e protege a medula espinal.</td>
+          </tr>
+          <tr>
+            <td>Costelas</td>
+            <td>Protegem órgãos como coração e pulmões.</td>
+          </tr>
+          <tr>
+            <td>Esterno</td>
+            <td>Fica na parte frontal do tórax e se relaciona com as costelas.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="atividade">
+        <h3>Atividade</h3>
+        <div class="pergunta">
+          1. Onde fica o esterno?
+          <textarea class="campo-resposta curto" data-save="tronco1"></textarea>
+        </div>
+        <div class="pergunta">
+          2. Qual estrutura protege a medula espinal?
+          <textarea class="campo-resposta curto" data-save="tronco2"></textarea>
+        </div>
+        <div class="pergunta">
+          3. Anotações rápidas:
+          <textarea class="campo-resposta" data-save="tronco3"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>💪 Membro Superior</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Osso</th>
+            <th>Função principal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Clavícula</td>
+            <td>Liga o membro superior ao tronco.</td>
+          </tr>
+          <tr>
+            <td>Escápula</td>
+            <td>Auxilia nos movimentos do ombro.</td>
+          </tr>
+          <tr>
+            <td>Úmero</td>
+            <td>Forma o braço.</td>
+          </tr>
+          <tr>
+            <td>Rádio</td>
+            <td>Participa da rotação do antebraço e da mão.</td>
+          </tr>
+          <tr>
+            <td>Ulna</td>
+            <td>Contribui para a estabilidade do antebraço.</td>
+          </tr>
+          <tr>
+            <td>Mão</td>
+            <td>Permite manipulação, preensão e precisão.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="atividade">
+        <h3>Atividade</h3>
+        <div class="pergunta">
+          1. Qual osso participa da rotação da mão?
+          <textarea class="campo-resposta curto" data-save="ms1"></textarea>
+        </div>
+        <div class="pergunta">
+          2. Onde está o úmero no seu corpo?
+          <textarea class="campo-resposta curto" data-save="ms2"></textarea>
+        </div>
+        <div class="pergunta">
+          3. Anotações rápidas:
+          <textarea class="campo-resposta" data-save="ms3"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>🦵 Membro Inferior</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Osso</th>
+            <th>Função principal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Pelve</td>
+            <td>Sustenta o peso do corpo e liga o tronco aos membros inferiores.</td>
+          </tr>
+          <tr>
+            <td>Fêmur</td>
+            <td>É o maior osso do corpo humano e participa da sustentação e locomoção.</td>
+          </tr>
+          <tr>
+            <td>Patela</td>
+            <td>Protege o joelho.</td>
+          </tr>
+          <tr>
+            <td>Tíbia</td>
+            <td>Sustenta grande parte do peso corporal.</td>
+          </tr>
+          <tr>
+            <td>Fíbula</td>
+            <td>Auxilia na estabilidade da perna.</td>
+          </tr>
+          <tr>
+            <td>Pé</td>
+            <td>Dá base, equilíbrio e apoio para a locomoção.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="atividade">
+        <h3>Atividade</h3>
+        <div class="pergunta">
+          1. Qual é o maior osso do corpo?
+          <textarea class="campo-resposta curto" data-save="mi1"></textarea>
+        </div>
+        <div class="pergunta">
+          2. Qual osso protege o joelho?
+          <textarea class="campo-resposta curto" data-save="mi2"></textarea>
+        </div>
+        <div class="pergunta">
+          3. Anotações rápidas:
+          <textarea class="campo-resposta" data-save="mi3"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>🔍 Desafio Final</h2>
+      <div class="pergunta">
+        1. O osso do braço é o:
+        <textarea class="campo-resposta curto" data-save="desafio1"></textarea>
+      </div>
+      <div class="pergunta">
+        2. O osso da perna que mais sustenta o peso é a:
+        <textarea class="campo-resposta curto" data-save="desafio2"></textarea>
+      </div>
+      <div class="pergunta">
+        3. O principal osso móvel da cabeça é a:
+        <textarea class="campo-resposta curto" data-save="desafio3"></textarea>
+      </div>
+      <div class="pergunta">
+        4. O osso do meio do peito é o:
+        <textarea class="campo-resposta curto" data-save="desafio4"></textarea>
+      </div>
+    </section>
+
+    <section>
+      <h2>📝 Anotações Gerais do Aluno</h2>
+      <textarea class="campo-resposta grande anotacoes-gerais" data-save="anotacoes-gerais"></textarea>
+    </section>
+
+    <div class="conclusao">
+      <h2>🧠 Conclusão</h2>
+      <ul>
+        <li>Hoje você reconheceu os principais ossos do corpo humano.</li>
+        <li>Relacionou cada osso com sua função básica.</li>
+        <li>Iniciou a leitura anatômica do corpo.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    function salvarPDF() {
+      window.print();
+    }
+
+    function salvarAnotacoes() {
+      const campos = document.querySelectorAll("[data-save]");
+      campos.forEach((campo) => {
+        const chave = "ficha_ossos_" + campo.getAttribute("data-save");
+        if (campo.tagName === "TEXTAREA") {
+          localStorage.setItem(chave, campo.value);
+        } else {
+          localStorage.setItem(chave, campo.innerHTML);
+        }
+      });
+      alert("Anotações salvas no navegador.");
+    }
+
+    function carregarAnotacoes() {
+      const campos = document.querySelectorAll("[data-save]");
+      campos.forEach((campo) => {
+        const chave = "ficha_ossos_" + campo.getAttribute("data-save");
+        const valor = localStorage.getItem(chave);
+        if (valor !== null) {
+          if (campo.tagName === "TEXTAREA") {
+            campo.value = valor;
+          } else {
+            campo.innerHTML = valor;
+          }
+        }
+      });
+      alert("Anotações recuperadas.");
+    }
+
+    function limparTudo() {
+      if (!confirm("Deseja realmente limpar todos os campos?")) return;
+      const campos = document.querySelectorAll("[data-save]");
+      campos.forEach((campo) => {
+        if (campo.tagName === "TEXTAREA") {
+          campo.value = "";
+        } else {
+          campo.innerHTML = "";
+        }
+      });
+    }
+
+    window.addEventListener("load", carregarAnotacoes);
+  </script>
+</body>
+          </html>
